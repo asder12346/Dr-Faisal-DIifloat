@@ -484,63 +484,6 @@ export const PUBLICATIONS: Publication[] = [
     externalUrl: 'https://www.researchgate.net/',
     externalPlatform: 'ResearchGate',
   },
-  {
-    id: 'pub-distributed-consensus',
-    accessionId: 'FO-RP-2024-03',
-    year: '2024',
-    category: 'Distributed Systems',
-    venue: 'Systems Essay · ResearchGate',
-    readTime: '12 min read',
-    title: 'Byzantine Fault Tolerance vs. Operational Pragmatism in Hybrid Enterprise Ledgers',
-    abstract:
-      'Compares pure permissionless BFT networks against hybrid event-sourced enterprise architectures, evaluating finality guarantees, partition recovery, and auditability trade-offs.',
-    keyTakeaways: [
-      'Quantifies throughput and latency penalties of multi-region BFT consensus under packet loss.',
-      'Introduces Merkle-anchored audit logs for traditional MongoDB/Express enterprise backends.',
-      'Guides CTOs on when cryptographic anchoring outperforms full on-chain execution.',
-    ],
-    keywords: ['Distributed Systems', 'BFT Consensus', 'Merkle Anchoring', 'Enterprise Architecture'],
-    externalUrl: 'https://www.researchgate.net/',
-    externalPlatform: 'ResearchGate',
-  },
-  {
-    id: 'pub-ai-workflow-determinism',
-    accessionId: 'FO-RP-2025-05',
-    year: '2025',
-    category: 'Distributed Systems',
-    venue: 'Engineering Note · OkzByte Research',
-    readTime: '9 min read',
-    title: 'Bounded Autonomy: Enforcing Deterministic Guardrails in Automated Enterprise Pipelines',
-    abstract:
-      'Explores architectural patterns for wrapping probabilistic AI extraction inside idempotent state machines, schema validators, and cryptographic audit trails for enterprise operations.',
-    keyTakeaways: [
-      'Establishes strict JSON schema contracts between LLM parsers and transactional databases.',
-      'Implements confidence-threshold routing to human review queues.',
-      'Prevents duplicate side effects via idempotency keys in webhook orchestration.',
-    ],
-    keywords: ['Workflow Automation', 'Idempotency', 'Enterprise AI', 'State Machines'],
-    externalUrl: 'https://orcid.org/',
-    externalPlatform: 'ORCID',
-  },
-  {
-    id: 'pub-blockchain-primer',
-    accessionId: 'FO-RP-2024-01',
-    year: '2024',
-    category: 'Blockchain Fundamentals',
-    venue: 'Foundational Essay · ORCID',
-    readTime: '10 min read',
-    title: 'From Hash Pointers to Programmable Settlement: A First-Principles Blockchain Primer',
-    abstract:
-      'Distills cryptographic hash chains, state-transition functions, gas economics, and account abstraction into a clear systems reference for software engineers entering Web3.',
-    keyTakeaways: [
-      'Frames blockchains as replicated deterministic state machines rather than mere databases.',
-      'Clarifies UTXO versus account-based execution models and concurrency implications.',
-      'Highlights common mental-model errors made by Web2 developers transitioning to Solidity.',
-    ],
-    keywords: ['Blockchain Fundamentals', 'State Machines', 'Account Abstraction', 'Systems Design'],
-    externalUrl: 'https://orcid.org/',
-    externalPlatform: 'ORCID',
-  },
 ];
 
 export const MILESTONES: Milestone[] = [

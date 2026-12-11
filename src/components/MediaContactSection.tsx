@@ -27,6 +27,17 @@ const PROFILE_ICON_MAP: Record<string, typeof LinkedInIcon> = {
   ORCID: OrcidIcon,
 };
 
+const PROFILE_BRAND_CLASSES: Record<string, string> = {
+  LinkedIn:
+    'border-[#0A66C2]/30 bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]',
+  GitHub:
+    'border-[#181717]/25 bg-[#181717]/8 text-[#181717] hover:bg-[#181717] hover:text-white hover:border-[#181717]',
+  ResearchGate:
+    'border-[#00CCBB]/40 bg-[#00CCBB]/12 text-[#008F83] hover:bg-[#00CCBB] hover:text-white hover:border-[#00CCBB]',
+  ORCID:
+    'border-[#A6CE39]/45 bg-[#A6CE39]/15 text-[#5D7E0A] hover:bg-[#A6CE39] hover:text-white hover:border-[#A6CE39]',
+};
+
 const INTENT_OPTIONS: {
   id: InquiryIntent;
   label: string;
@@ -202,7 +213,10 @@ export function MediaContactSection({
                 className="group flex flex-col overflow-hidden rounded-xl border border-blue-100 bg-white shadow-xs transition-all duration-200 hover:border-blue-400 hover:shadow-md hover:shadow-blue-950/5"
               >
                 {/* 4:3 Editorial Image Frame */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#0b1528] to-blue-700">
+                <div
+                  data-cursor="media"
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#0b1528] to-blue-700"
+                >
                   {!imgFailed ? (
                     <img
                       src={item.imageUrl}
@@ -366,6 +380,7 @@ export function MediaContactSection({
                 <div className="mt-3 flex items-center gap-2.5">
                   {SOCIAL_LINKS.map((link) => {
                     const IconComponent = PROFILE_ICON_MAP[link.name];
+                    const brandClass = PROFILE_BRAND_CLASSES[link.name] ?? '';
                     return (
                       <a
                         key={link.name}
@@ -374,7 +389,7 @@ export function MediaContactSection({
                         rel="noopener noreferrer"
                         aria-label={link.name}
                         title={link.name}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-blue-200 bg-white text-slate-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition-all duration-150 hover:-translate-y-0.5 ${brandClass}`}
                       >
                         {IconComponent && <IconComponent className="h-4 w-4" />}
                       </a>

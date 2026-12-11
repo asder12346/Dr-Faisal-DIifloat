@@ -5,14 +5,12 @@ import { PUBLICATIONS } from '../data/portfolioData';
 
 type CategoryFilter =
   | 'All'
-  | 'Distributed Systems'
   | 'Zero-Knowledge & Interop'
   | 'Verifiable Credentials'
   | 'Blockchain Fundamentals';
 
 const CATEGORIES: CategoryFilter[] = [
   'All',
-  'Distributed Systems',
   'Zero-Knowledge & Interop',
   'Verifiable Credentials',
   'Blockchain Fundamentals',
@@ -57,9 +55,9 @@ export function ResearchSection() {
               Preprints, Architectural Primers & Technical Essays
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              Independent systems research indexed via ResearchGate and ORCID, examining
-              distributed consensus, zero-knowledge interoperability, verifiable credentials,
-              and tokenized asset protocols.
+              Three core preprints and technical monographs indexed via ResearchGate and ORCID,
+              examining zero-knowledge interoperability, verifiable credentials, and tokenized
+              asset protocols.
             </p>
           </div>
 
@@ -165,14 +163,13 @@ export function ResearchSection() {
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{
                   duration: 0.35,
-                  delay: Math.min(idx * 0.04, 0.2),
+                  delay: Math.min(idx * 0.05, 0.2),
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className="p-6 sm:p-7 transition-colors hover:bg-blue-50/40"
               >
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                   <div className="max-w-3xl">
-                    {/* Clean unboxed metadata line */}
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                       <span className="font-mono font-medium text-blue-700 tabular-nums">
                         {pub.accessionId}
@@ -195,7 +192,6 @@ export function ResearchSection() {
                       {pub.abstract}
                     </p>
 
-                    {/* Key Takeaways inline */}
                     <ul className="mt-4 space-y-1.5 border-t border-blue-50 pt-3 text-xs text-slate-600">
                       {pub.keyTakeaways.map((takeaway) => (
                         <li key={takeaway} className="flex items-start gap-2">
@@ -214,7 +210,6 @@ export function ResearchSection() {
                     </div>
                   </div>
 
-                  {/* Direct Archive Action */}
                   <div className="flex items-center shrink-0">
                     <a
                       href={pub.externalUrl}

@@ -1,6 +1,7 @@
 import { MotionConfig } from 'motion/react';
 import { useState } from 'react';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
+import { CustomCursor } from './components/CustomCursor';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -32,6 +33,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-[#0b1528] selection:bg-blue-600 selection:text-white">
+        <CustomCursor />
         <Header onNavigateContact={handleNavigateContact} />
         <main>
           <HeroSection onNavigateContact={handleNavigateContact} />

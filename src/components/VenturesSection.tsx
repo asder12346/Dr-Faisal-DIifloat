@@ -57,28 +57,36 @@ export function VenturesSection({ onInquireAboutVenture }: VenturesSectionProps)
             return (
               <motion.article
                 key={venture.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
-                whileHover={{ y: -4 }}
+                whileHover={{ y: -5 }}
                 transition={{
-                  duration: 0.38,
+                  duration: 0.4,
                   delay: idx * 0.06,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className={`${colSpanClass} group flex flex-col overflow-hidden rounded-xl border border-blue-100 bg-white shadow-xs transition-all duration-200 hover:border-blue-400 hover:shadow-md hover:shadow-blue-950/5`}
+                className={`${colSpanClass} group flex flex-col overflow-hidden rounded-xl border border-blue-100 bg-white shadow-xs transition-all duration-200 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-900/10`}
               >
-                {/* Generated Editorial 4:3 Image Frame */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-blue-900 to-blue-600">
+                {/* Interactive Architectural Image Frame */}
+                <div
+                  data-cursor="media"
+                  onClick={() => setSelectedVenture(venture)}
+                  className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-gradient-to-br from-blue-900 to-blue-600"
+                >
                   {!imgFailed ? (
-                    <img
+                    <motion.img
                       src={venture.imageUrl}
                       alt={`${venture.name} — ${venture.category}`}
                       referrerPolicy="no-referrer"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [venture.id]: true }))
                       }
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      initial={{ scale: 1.06 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-white">
@@ -88,15 +96,40 @@ export function VenturesSection({ onInquireAboutVenture }: VenturesSectionProps)
                       </span>
                     </div>
                   )}
+
+                  {/* Dynamic Blue Wash & Contrast Scrim */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b1528]/55 via-[#0b1528]/15 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-blue-900/10 transition-opacity duration-300 group-hover:opacity-0"
                   />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b1528]/80 via-[#0b1528]/30 to-transparent"
+                  />
+
+                  {/* Animated Sheen Sweep Across Image on Hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-all duration-700 ease-out group-hover:left-[140%]"
+                  />
+
+                  {/* Animated Architectural Corner Brackets */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-white/60 transition-all duration-300 group-hover:h-6 group-hover:w-6 group-hover:border-blue-300"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-white/60 transition-all duration-300 group-hover:h-6 group-hover:w-6 group-hover:border-blue-300"
+                  />
+
                   <div className="absolute right-4 bottom-3 left-4 flex items-center justify-between text-xs text-white/95">
                     <span className="font-mono tabular-nums">
                       {venture.index} / {venture.tickerOrTag}
                     </span>
-                    <span className="font-medium">{venture.status}</span>
+                    <span className="font-medium text-blue-200 transition-transform duration-300 group-hover:translate-x-0.5">
+                      {venture.status}
+                    </span>
                   </div>
                 </div>
 

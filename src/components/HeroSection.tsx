@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
-import { motion } from 'motion/react';
-import { useState } from 'react';
+import { animate, motion, useInView } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { PROOF_METRICS, SOCIAL_LINKS } from '../data/portfolioData';
 import {
   GitHubIcon,
@@ -20,13 +20,46 @@ const PROFILE_ICON_MAP: Record<string, typeof LinkedInIcon> = {
   ORCID: OrcidIcon,
 };
 
+const PROFILE_BRAND_CLASSES: Record<string, string> = {
+  LinkedIn:
+    'border-[#0A66C2]/30 bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]',
+  GitHub:
+    'border-[#181717]/25 bg-[#181717]/8 text-[#181717] hover:bg-[#181717] hover:text-white hover:border-[#181717]',
+  ResearchGate:
+    'border-[#00CCBB]/40 bg-[#00CCBB]/12 text-[#008F83] hover:bg-[#00CCBB] hover:text-white hover:border-[#00CCBB]',
+  ORCID:
+    'border-[#A6CE39]/45 bg-[#A6CE39]/15 text-[#5D7E0A] hover:bg-[#A6CE39] hover:text-white hover:border-[#A6CE39]',
+};
+
+function AnimatedVentureCount() {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, 5, {
+      duration: 1.4,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setCount(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [inView]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {String(count).padStart(2, '0')}+
+    </span>
+  );
+}
+
 export function HeroSection({ onNavigateContact }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
     <section id="top" className="bg-white">
       <div className="relative mx-auto max-w-6xl px-6 pt-10 pb-14 lg:pt-16 lg:pb-20">
-        {/* Far-left vertical editorial rail (matching reference layout) */}
+        {/* Far-left vertical editorial rail */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-14 left-2 hidden flex-col items-center gap-4 xl:flex"
@@ -39,7 +72,7 @@ export function HeroSection({ onNavigateContact }: HeroSectionProps) {
           </span>
         </div>
 
-        {/* Split Hero matching attached image style: Organic Blue Blob Portrait Left + Clean Editorial Bio Right */}
+        {/* Split Hero */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Organic Cobalt-Blue Gradient Blob Portrait */}
           <motion.div
@@ -48,11 +81,10 @@ export function HeroSection({ onNavigateContact }: HeroSectionProps) {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="flex justify-center lg:col-span-5"
           >
-            <div className="relative w-full max-w-[410px]">
-              {/* Gentle ambient float animation */}
+            <div className="relative w-full max-w-[410px]" data-cursor="media">
               <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                animate={{ y: [0, -7, 0] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative aspect-square w-full"
               >
                 <svg
@@ -72,13 +104,11 @@ export function HeroSection({ onNavigateContact }: HeroSectionProps) {
                     </clipPath>
                   </defs>
 
-                  {/* Organic Blue Gradient Backdrop */}
                   <path
                     d="M266.5,42.5C335.8,37.8,389.6,82.1,426.8,142.3C463.9,202.5,484.4,278.6,454.9,337.9C425.3,397.2,345.7,439.8,266.4,451.7C187.1,463.7,108.1,444.9,66.4,390.5C24.7,336,20.2,245.9,52.8,176.2C85.4,106.5,155.1,57.2,226.4,46.1C240.1,43.9,253.4,43.4,266.5,42.5Z"
                     fill="url(#heroBlobGrad)"
                   />
 
-                  {/* Clipped Enhanced Portrait */}
                   {!imgError ? (
                     <image
                       href="/assets/aistudio/image_6947f7b1.png"
@@ -109,7 +139,6 @@ export function HeroSection({ onNavigateContact }: HeroSectionProps) {
                     </g>
                   )}
 
-                  {/* Subtle geometric hairline accents matching reference composition */}
                   <line
                     x1="76"
                     y1="382"
@@ -142,7 +171,7 @@ export function HeroSection({ onNavigateContact }: HeroSectionProps) {
             </div>
           </motion.div>
 
-          {/* Right Column: Clean Editorial Positioning */}
+          {/* Right Column */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -197,24 +226,27 @@ export function HeroSection({ onNavigateContact }: HeroSectionProps) {
               </button>
             </div>
 
-            {/* Icon-Only Verified Profiles */}
+            {/* Verified Profiles — Authentic Brand Colors Always Shown */}
             <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-6">
               <span className="text-xs font-medium text-slate-500">Verified Profiles</span>
               <div className="flex items-center gap-2.5">
                 {SOCIAL_LINKS.map((link) => {
                   const IconComponent = PROFILE_ICON_MAP[link.name];
+                  const brandClass = PROFILE_BRAND_CLASSES[link.name] ?? '';
                   return (
-                    <a
+                    <motion.a
                       key={link.name}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={link.name}
                       title={link.name}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-blue-100 bg-white text-slate-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-600 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                      whileHover={{ y: -3, scale: 1.06 }}
+                      whileTap={{ scale: 0.96 }}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${brandClass}`}
                     >
                       {IconComponent && <IconComponent className="h-4 w-4" />}
-                    </a>
+                    </motion.a>
                   );
                 })}
               </div>
@@ -223,7 +255,7 @@ export function HeroSection({ onNavigateContact }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Full-Width 4-Column Proof Strip on Soft Pale-Indigo Band (matching reference image bottom bar) */}
+      {/* Full-Width 4-Column Proof Strip with Incrementing Counter & Blue Hover Highlight */}
       <div className="border-y border-blue-100/80 bg-[#f4f6ff]">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -232,16 +264,23 @@ export function HeroSection({ onNavigateContact }: HeroSectionProps) {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-blue-100/80 sm:grid-cols-4 sm:divide-y-0"
         >
-          {PROOF_METRICS.map((item) => (
-            <div key={item.index} className="px-6 py-8 text-center">
-              <p className="text-[11px] font-medium tracking-wider text-slate-500 uppercase">
+          {PROOF_METRICS.map((item, idx) => (
+            <motion.div
+              key={item.index}
+              whileHover={{ y: -2 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative cursor-default px-6 py-8 text-center transition-colors duration-200 hover:bg-blue-600"
+            >
+              <p className="text-[11px] font-medium tracking-wider text-slate-500 uppercase transition-colors duration-200 group-hover:text-blue-100">
                 {item.label}
               </p>
-              <p className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0b1528] sm:text-3xl tabular-nums">
-                {item.value}
+              <p className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0b1528] transition-colors duration-200 group-hover:text-white sm:text-3xl tabular-nums">
+                {idx === 0 ? <AnimatedVentureCount /> : item.value}
               </p>
-              <p className="mt-1.5 text-xs text-slate-500">{item.detail}</p>
-            </div>
+              <p className="mt-1.5 text-xs text-slate-500 transition-colors duration-200 group-hover:text-blue-100">
+                {item.detail}
+              </p>
+            </motion.div>
           ))}
         </motion.div>
       </div>

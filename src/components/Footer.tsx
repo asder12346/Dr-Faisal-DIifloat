@@ -13,6 +13,17 @@ const PROFILE_ICON_MAP: Record<string, typeof LinkedInIcon> = {
   ORCID: OrcidIcon,
 };
 
+const PROFILE_BRAND_CLASSES: Record<string, string> = {
+  LinkedIn:
+    'border-[#0A66C2]/50 bg-[#0A66C2]/20 text-[#5CB1FF] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]',
+  GitHub:
+    'border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#181717] hover:border-white',
+  ResearchGate:
+    'border-[#00CCBB]/45 bg-[#00CCBB]/15 text-[#00E5D1] hover:bg-[#00CCBB] hover:text-[#0b1528] hover:border-[#00CCBB]',
+  ORCID:
+    'border-[#A6CE39]/45 bg-[#A6CE39]/15 text-[#BEE84A] hover:bg-[#A6CE39] hover:text-[#0b1528] hover:border-[#A6CE39]',
+};
+
 export function Footer() {
   return (
     <footer className="bg-[#0b1528] text-white">
@@ -60,6 +71,7 @@ export function Footer() {
               <div className="flex items-center gap-2 pt-1">
                 {SOCIAL_LINKS.map((link) => {
                   const IconComponent = PROFILE_ICON_MAP[link.name];
+                  const brandClass = PROFILE_BRAND_CLASSES[link.name] ?? '';
                   return (
                     <a
                       key={link.name}
@@ -68,7 +80,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       aria-label={link.name}
                       title={link.name}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-blue-800/80 bg-[#0f1d36] text-blue-200 transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white"
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-md border transition-all duration-150 hover:-translate-y-0.5 ${brandClass}`}
                     >
                       {IconComponent && <IconComponent className="h-4 w-4" />}
                     </a>
