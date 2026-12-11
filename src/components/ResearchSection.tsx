@@ -50,8 +50,8 @@ export function ResearchSection() {
           className="flex flex-col gap-6 border-b border-blue-100 pb-8 lg:flex-row lg:items-end lg:justify-between"
         >
           <div>
-            <p className="font-mono text-xs font-medium text-blue-700 tabular-nums">
-              04. Research & Publications Hub
+            <p className="font-mono text-xs font-medium text-blue-600 tabular-nums">
+              03. Research & Publications Hub
             </p>
             <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0b1528] sm:text-4xl [text-wrap:balance]">
               Preprints, Architectural Primers & Technical Essays

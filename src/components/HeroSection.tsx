@@ -1,11 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import {
-  LENS_CONFIGS,
-  PROOF_METRICS,
-  SOCIAL_LINKS,
-} from '../data/portfolioData';
+import { PROOF_METRICS, SOCIAL_LINKS } from '../data/portfolioData';
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -26,142 +22,225 @@ const PROFILE_ICON_MAP: Record<string, typeof LinkedInIcon> = {
 
 export function HeroSection({ onNavigateContact }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
-  const overview = LENS_CONFIGS.overview;
 
   return (
-    <section
-      id="top"
-      className="border-b border-blue-100 bg-gradient-to-b from-[#f4f8ff] via-white to-white"
-    >
-      <div className="mx-auto max-w-6xl px-6 pt-12 pb-12 lg:pt-16 lg:pb-16">
-        {/* Hero Split Grid */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
-          {/* Left Column: Typographic Positioning */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-between lg:col-span-7"
-          >
-            <div>
-              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#0b1528] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08] [text-wrap:balance]">
-                {overview.headline}
-              </h1>
-
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                {overview.subheadline}
-              </p>
-            </div>
-
-            {/* Primary CTAs & Icon-Only Verified Profile Links */}
-            <div className="mt-8 space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="#ventures"
-                  className="inline-flex items-center gap-2 rounded-md bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-900/15 transition-colors duration-150 hover:bg-blue-800 whitespace-nowrap shrink-0"
-                >
-                  Explore Ventures
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#research"
-                  className="inline-flex items-center gap-2 rounded-md border border-blue-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#0b1528] transition-colors duration-150 hover:border-blue-700 hover:bg-blue-50/50 whitespace-nowrap shrink-0"
-                >
-                  Read Research
-                </a>
-                <button
-                  type="button"
-                  onClick={onNavigateContact}
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-semibold text-blue-700 transition-colors duration-150 hover:text-blue-900 hover:underline hover:underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Get in Touch
-                </button>
-              </div>
-
-              {/* Verified Academic & Engineering Profiles — Clean Icon Buttons */}
-              <div className="flex flex-wrap items-center gap-4 border-t border-blue-100 pt-5">
-                <span className="text-xs font-medium text-slate-500">Verified Profiles</span>
-                <div className="flex items-center gap-2.5">
-                  {SOCIAL_LINKS.map((link) => {
-                    const IconComponent = PROFILE_ICON_MAP[link.name];
-                    return (
-                      <a
-                        key={link.name}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={link.name}
-                        title={link.name}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-blue-100 bg-white text-slate-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-600 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                      >
-                        {IconComponent && <IconComponent className="h-4 w-4" />}
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Editorial Portrait Plate */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col lg:col-span-5"
-          >
-            <figure className="flex h-full flex-col overflow-hidden rounded-lg border border-blue-200 bg-white shadow-sm shadow-blue-950/5">
-              <div className="relative min-h-[340px] flex-1 overflow-hidden bg-[#0e93ab]">
-                {!imgError ? (
-                  <img
-                    src="/assets/aistudio/image_6947f7b1.png"
-                    alt="Portrait of Faisal Orakzai, Technology Entrepreneur, Systems Architect, and Researcher"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgError(true)}
-                    className="h-full w-full object-cover object-top"
-                  />
-                ) : (
-                  <div className="flex h-full min-h-[340px] flex-col items-center justify-center bg-[#0b1528] p-8 text-center text-white">
-                    <span className="font-display text-3xl font-semibold tracking-tight">FO</span>
-                    <span className="mt-2 text-xs text-blue-200">
-                      Faisal Orakzai · Karachi, Pakistan
-                    </span>
-                  </div>
-                )}
-              </div>
-              <figcaption className="flex items-center justify-between gap-4 border-t border-blue-100 bg-white px-4 py-3 text-xs text-slate-600">
-                <span className="font-semibold text-[#0b1528]">Fig. 01 — Faisal Orakzai</span>
-                <span className="font-mono text-[11px] text-blue-800 tabular-nums">
-                  Founder · Architect · Researcher
-                </span>
-              </figcaption>
-            </figure>
-          </motion.div>
+    <section id="top" className="bg-white">
+      <div className="relative mx-auto max-w-6xl px-6 pt-10 pb-14 lg:pt-16 lg:pb-20">
+        {/* Far-left vertical editorial rail (matching reference layout) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-14 left-2 hidden flex-col items-center gap-4 xl:flex"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0b1528]" />
+          <span className="h-56 w-px bg-slate-300" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0b1528]" />
+          <span className="mt-6 [writing-mode:vertical-rl] rotate-180 text-[11px] font-medium tracking-wide text-slate-500">
+            Founder Monograph
+          </span>
         </div>
 
-        {/* Full-Width 4-Column Proof & Affiliation Strip */}
+        {/* Split Hero matching attached image style: Organic Blue Blob Portrait Left + Clean Editorial Bio Right */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column: Organic Cobalt-Blue Gradient Blob Portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex justify-center lg:col-span-5"
+          >
+            <div className="relative w-full max-w-[410px]">
+              {/* Gentle ambient float animation */}
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative aspect-square w-full"
+              >
+                <svg
+                  viewBox="0 0 500 500"
+                  className="h-full w-full drop-shadow-[0_24px_40px_rgba(29,78,216,0.16)]"
+                  role="img"
+                  aria-label="Portrait of Faisal Orakzai framed in an organic cobalt-blue gradient silhouette"
+                >
+                  <defs>
+                    <linearGradient id="heroBlobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#1d4ed8" />
+                      <stop offset="52%" stopColor="#3b82f6" />
+                      <stop offset="100%" stopColor="#93c5fd" />
+                    </linearGradient>
+                    <clipPath id="heroBlobClip">
+                      <path d="M266.5,42.5C335.8,37.8,389.6,82.1,426.8,142.3C463.9,202.5,484.4,278.6,454.9,337.9C425.3,397.2,345.7,439.8,266.4,451.7C187.1,463.7,108.1,444.9,66.4,390.5C24.7,336,20.2,245.9,52.8,176.2C85.4,106.5,155.1,57.2,226.4,46.1C240.1,43.9,253.4,43.4,266.5,42.5Z" />
+                    </clipPath>
+                  </defs>
+
+                  {/* Organic Blue Gradient Backdrop */}
+                  <path
+                    d="M266.5,42.5C335.8,37.8,389.6,82.1,426.8,142.3C463.9,202.5,484.4,278.6,454.9,337.9C425.3,397.2,345.7,439.8,266.4,451.7C187.1,463.7,108.1,444.9,66.4,390.5C24.7,336,20.2,245.9,52.8,176.2C85.4,106.5,155.1,57.2,226.4,46.1C240.1,43.9,253.4,43.4,266.5,42.5Z"
+                    fill="url(#heroBlobGrad)"
+                  />
+
+                  {/* Clipped Enhanced Portrait */}
+                  {!imgError ? (
+                    <image
+                      href="/assets/aistudio/image_6947f7b1.png"
+                      x="38"
+                      y="24"
+                      width="424"
+                      height="444"
+                      preserveAspectRatio="xMidYMin slice"
+                      clipPath="url(#heroBlobClip)"
+                      style={{
+                        filter: 'contrast(1.06) saturate(1.06) brightness(1.02)',
+                      }}
+                      onError={() => setImgError(true)}
+                    />
+                  ) : (
+                    <g clipPath="url(#heroBlobClip)">
+                      <rect x="0" y="0" width="500" height="500" fill="#1d4ed8" />
+                      <text
+                        x="250"
+                        y="265"
+                        textAnchor="middle"
+                        fill="#ffffff"
+                        fontSize="72"
+                        fontWeight="700"
+                      >
+                        FO
+                      </text>
+                    </g>
+                  )}
+
+                  {/* Subtle geometric hairline accents matching reference composition */}
+                  <line
+                    x1="76"
+                    y1="382"
+                    x2="132"
+                    y2="342"
+                    stroke="#ffffff"
+                    strokeOpacity="0.55"
+                    strokeWidth="1.5"
+                  />
+                  <line
+                    x1="406"
+                    y1="264"
+                    x2="454"
+                    y2="296"
+                    stroke="#ffffff"
+                    strokeOpacity="0.6"
+                    strokeWidth="1.5"
+                  />
+                  <line
+                    x1="398"
+                    y1="278"
+                    x2="432"
+                    y2="302"
+                    stroke="#ffffff"
+                    strokeOpacity="0.4"
+                    strokeWidth="1.2"
+                  />
+                </svg>
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Clean Editorial Positioning */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
+            <p className="text-xs font-semibold tracking-widest text-blue-600 uppercase">
+              About Faisal Orakzai
+            </p>
+
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#0b1528] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08] [text-wrap:balance]">
+              Hey, I’m Faisal Orakzai
+            </h1>
+
+            <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-slate-600">
+              <p>
+                Technology entrepreneur, systems architect, and independent researcher building across
+                blockchain infrastructure, decentralized finance, enterprise cloud software, luxury
+                digital commerce, and social impact.
+              </p>
+              <p>
+                Through <span className="font-medium text-[#0b1528]">Orakzai Group</span>,{' '}
+                <span className="font-medium text-[#0b1528]">OKBOND</span>,{' '}
+                <span className="font-medium text-[#0b1528]">OkzByte Technology</span>,{' '}
+                <span className="font-medium text-[#0b1528]">Shamim Forever</span>, and{' '}
+                <span className="font-medium text-[#0b1528]">Orakzai.org</span>, I pair
+                security-hardened engineering with verifiable distributed-systems research.
+              </p>
+            </div>
+
+            {/* Primary CTA & Secondary Link */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#ventures"
+                className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-700 whitespace-nowrap shrink-0"
+              >
+                Explore Ventures
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#research"
+                className="inline-flex items-center gap-2 rounded-md border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-[#0b1528] transition-colors duration-150 hover:border-blue-600 hover:bg-blue-50/50 whitespace-nowrap shrink-0"
+              >
+                Read Research
+              </a>
+              <button
+                type="button"
+                onClick={onNavigateContact}
+                className="inline-flex items-center px-2 py-3 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-800 hover:underline hover:underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Get in Touch
+              </button>
+            </div>
+
+            {/* Icon-Only Verified Profiles */}
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-6">
+              <span className="text-xs font-medium text-slate-500">Verified Profiles</span>
+              <div className="flex items-center gap-2.5">
+                {SOCIAL_LINKS.map((link) => {
+                  const IconComponent = PROFILE_ICON_MAP[link.name];
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.name}
+                      title={link.name}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-blue-100 bg-white text-slate-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-600 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    >
+                      {IconComponent && <IconComponent className="h-4 w-4" />}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Full-Width 4-Column Proof Strip on Soft Pale-Indigo Band (matching reference image bottom bar) */}
+      <div className="border-y border-blue-100/80 bg-[#f4f6ff]">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 grid grid-cols-1 border-t border-l border-blue-100 sm:grid-cols-2 lg:grid-cols-4"
+          className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-blue-100/80 sm:grid-cols-4 sm:divide-y-0"
         >
           {PROOF_METRICS.map((item) => (
-            <div
-              key={item.index}
-              className="border-r border-b border-blue-100 bg-blue-50/25 p-5 transition-colors hover:bg-blue-50/60"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-mono text-xs font-medium text-blue-600 tabular-nums">
-                  {item.index}
-                </span>
-                <span className="text-xs font-medium text-slate-500">{item.label}</span>
-              </div>
-              <p className="mt-2 font-display text-xl font-semibold tracking-tight text-[#0b1528] tabular-nums">
+            <div key={item.index} className="px-6 py-8 text-center">
+              <p className="text-[11px] font-medium tracking-wider text-slate-500 uppercase">
+                {item.label}
+              </p>
+              <p className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0b1528] sm:text-3xl tabular-nums">
                 {item.value}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+              <p className="mt-1.5 text-xs text-slate-500">{item.detail}</p>
             </div>
           ))}
         </motion.div>

@@ -25,6 +25,7 @@ export interface Venture {
   stackOrVerticals: string[];
   externalUrl: string;
   externalLabel: string;
+  imageUrl: string;
   lenses: VisitorLens[];
 }
 
@@ -84,6 +85,7 @@ export interface MediaFeature {
   year: string;
   title: string;
   excerpt: string;
+  imageUrl: string;
   url: string;
 }
 
@@ -160,27 +162,27 @@ export const LENS_CONFIGS: Record<VisitorLens, LensConfig> = {
 export const PROOF_METRICS = [
   {
     index: '01',
-    value: '05 Ventures',
-    label: 'Orakzai Group Ecosystem',
-    detail: 'Holding, DeFi, Enterprise IT, Luxury Commerce & Non-Profit',
+    value: '05+',
+    label: 'Ventures Founded & Led',
+    detail: 'Holding, DeFi, Enterprise IT, Luxury & Civic',
   },
   {
     index: '02',
-    value: 'Ziauddin Univ.',
+    value: 'Ziauddin',
     label: 'Academic Foundation · Karachi',
-    detail: 'Systems & computing foundations rooted in Karachi',
+    detail: 'Computing & systems engineering roots',
   },
   {
     index: '03',
-    value: 'Founder Institute',
+    value: 'Founder Inst.',
     label: 'Karachi / South Asia Chapter',
-    detail: 'Structured venture validation & operator execution',
+    detail: 'Venture validation & operator execution',
   },
   {
     index: '04',
-    value: 'YC Startup School',
+    value: 'YC School',
     label: 'Accelerator & Product Track',
-    detail: 'Iterative product management & go-to-market rigor',
+    detail: 'Product management & iterative shipping',
   },
 ];
 
@@ -212,6 +214,7 @@ export const VENTURES: Venture[] = [
     ],
     externalUrl: 'https://www.linkedin.com/in/faisalorakzai/',
     externalLabel: 'Explore Group Overview',
+    imageUrl: '/src/assets/images/venture_orakzai_group_1797019570070.jpg',
     lenses: ['overview', 'founder', 'architect'],
   },
   {
@@ -241,6 +244,7 @@ export const VENTURES: Venture[] = [
     ],
     externalUrl: 'https://github.com/faisalorakzai',
     externalLabel: 'View Protocol Notes',
+    imageUrl: '/src/assets/images/venture_okbond_protocol_1797019570778.jpg',
     lenses: ['overview', 'architect', 'founder', 'researcher'],
   },
   {
@@ -270,6 +274,7 @@ export const VENTURES: Venture[] = [
     ],
     externalUrl: 'https://github.com/faisalorakzai',
     externalLabel: 'Inspect Engineering Stack',
+    imageUrl: '/src/assets/images/venture_okzbyte_tech_1797019571074.jpg',
     lenses: ['overview', 'architect', 'founder'],
   },
   {
@@ -299,6 +304,7 @@ export const VENTURES: Venture[] = [
     ],
     externalUrl: 'https://www.linkedin.com/in/faisalorakzai/',
     externalLabel: 'Review Brand Dossier',
+    imageUrl: '/src/assets/images/venture_shamim_forever_1797019571578.jpg',
     lenses: ['overview', 'founder'],
   },
   {
@@ -328,6 +334,7 @@ export const VENTURES: Venture[] = [
     ],
     externalUrl: 'https://www.linkedin.com/in/faisalorakzai/',
     externalLabel: 'Explore Impact Programs',
+    imageUrl: '/src/assets/images/venture_orakzai_org_1797019570024.jpg',
     lenses: ['overview', 'founder', 'researcher'],
   },
 ];
@@ -608,6 +615,7 @@ export const MEDIA_FEATURES: MediaFeature[] = [
     title: 'Building Multi-Vertical Systems from Karachi: Bridging Enterprise Software and RWA Protocols',
     excerpt:
       'An in-depth conversation on balancing pragmatic full-stack client engineering at OkzByte with long-horizon protocol architecture at OKBOND and civic initiatives through Orakzai.org.',
+    imageUrl: '/src/assets/images/media_executive_interview_1797024053413.jpg',
     url: 'https://www.linkedin.com/in/faisalorakzai/',
   },
   {
@@ -618,6 +626,7 @@ export const MEDIA_FEATURES: MediaFeature[] = [
     title: 'From Orakzai to Karachi: Operator Discipline Across Technology, Commerce, and Community',
     excerpt:
       'Highlights the operational governance behind Orakzai Group and how structured accelerator frameworks shape cross-domain execution.',
+    imageUrl: '/src/assets/images/media_founder_spotlight_1797024052545.jpg',
     url: 'https://fi.co/',
   },
   {
@@ -628,6 +637,7 @@ export const MEDIA_FEATURES: MediaFeature[] = [
     title: 'Preprint Collection: Verifiable Credentials & Zero-Knowledge Interoperability',
     excerpt:
       'Compiled technical essays and architectural primers examining trust minimization, deterministic state transitions, and emerging-market digital rails.',
+    imageUrl: '/src/assets/images/media_research_archive_1797024052814.jpg',
     url: 'https://www.researchgate.net/',
   },
 ];

@@ -1,6 +1,5 @@
 import { MotionConfig } from 'motion/react';
 import { useState } from 'react';
-import { Architecture3DScene } from './components/Architecture3DScene';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -32,16 +31,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#0b1528] selection:bg-blue-700 selection:text-white">
+      <div className="min-h-screen bg-white text-[#0b1528] selection:bg-blue-600 selection:text-white">
         <Header onNavigateContact={handleNavigateContact} />
         <main>
           <HeroSection onNavigateContact={handleNavigateContact} />
-          <Architecture3DScene />
-          <VenturesSection
-            activeLens="overview"
-            onInquireAboutVenture={handleInquireAboutVenture}
-          />
-          <CapabilitiesSection activeLens="overview" />
+          <VenturesSection onInquireAboutVenture={handleInquireAboutVenture} />
+          <CapabilitiesSection />
           <ResearchSection />
           <MilestonesSection />
           <MediaContactSection

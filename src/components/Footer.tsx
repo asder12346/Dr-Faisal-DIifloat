@@ -34,9 +34,6 @@ export function Footer() {
             <div className="space-y-2">
               <p className="font-semibold text-blue-300">Sections</p>
               <nav aria-label="Footer navigation" className="flex flex-col gap-1.5 text-slate-300">
-                <a href="#architecture" className="hover:text-white">
-                  3D Architecture
-                </a>
                 <a href="#ventures" className="hover:text-white">
                   Ventures
                 </a>
@@ -48,6 +45,9 @@ export function Footer() {
                 </a>
                 <a href="#milestones" className="hover:text-white">
                   Milestones
+                </a>
+                <a href="#media" className="hover:text-white">
+                  Media
                 </a>
                 <a href="#contact" className="hover:text-white">
                   Contact
@@ -68,7 +68,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       aria-label={link.name}
                       title={link.name}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-blue-800/80 bg-[#0f1d36] text-blue-200 transition-colors hover:border-blue-500 hover:bg-blue-700 hover:text-white"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-blue-800/80 bg-[#0f1d36] text-blue-200 transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white"
                     >
                       {IconComponent && <IconComponent className="h-4 w-4" />}
                     </a>
